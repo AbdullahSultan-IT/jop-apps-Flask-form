@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <style>
+            /* إضافة لون خلفية رمادي فاتح ومسافات لتتطابق مع مظهر الشاشة */
+            body {
+                background-color: #f8f9fa;
+                padding: 20px;
+            }
+            /* تحديد عرض أزرار المهنة كما في الصورة */
+            .occupation-group {
+                width: 220px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="mt-4 mb-4">jop apps form</h1>
+            <form>
+                <div class="form-group mb-4">
+                    <label for="first_name">First Name:</label>
+                    <input type="text" id="first_name" name="first_name" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="last_name">Last Name:</label>
+                    <input type="text" id="last_name" name="last_name" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="date">Available start date:</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label>Current occupation:</label>
+                    <br>
+                    <div class="btn-group-vertical btn-group-toggle occupation-group" data-toggle="buttons">
+                        <label class="btn btn-light border text-left">
+                            <input type="radio" id="employed" name="occupation" required> Employed
+                        </label>
+                        <label class="btn btn-light border text-left">
+                            <input type="radio" id="unemployed" name="occupation" required> Unemployed
+                        </label>
+                        <label class="btn btn-light border text-left">
+                            <input type="radio" id="self-employed" name="occupation" required> Self-Employed
+                        </label>
+                        <label class="btn btn-secondary active text-left">
+                            <input type="radio" id="student" name="occupation" checked required> Student
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Submit</button>
+            </form>
+        </div>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+        
+        <script>
+            $(document).ready(function() {
+                $('input[name="occupation"]').change(function() {
+                    // إزالة اللون الرصاصي من جميع الخيارات وجعلها فاتحة
+                    $('.occupation-group label').removeClass('btn-secondary active').addClass('btn-light');
+                    // إضافة اللون الرصاصي للخيار الذي تم النقر عليه فقط
+                    $(this).closest('label').removeClass('btn-light').addClass('btn-secondary active');
+                });
+            });
+        </script>
+    </body>
+</html>
